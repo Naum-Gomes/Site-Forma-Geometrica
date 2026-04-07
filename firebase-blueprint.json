@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "Design": {
+      "title": "Design",
+      "description": "A neumorphic design configuration.",
+      "type": "object",
+      "properties": {
+        "color": { "type": "string", "description": "Hex color code." },
+        "size": { "type": "number", "description": "Size in pixels." },
+        "radius": { "type": "number", "description": "Border radius in pixels." },
+        "distance": { "type": "number", "description": "Shadow distance." },
+        "blur": { "type": "number", "description": "Shadow blur." },
+        "intensity": { "type": "number", "description": "Shadow intensity." },
+        "shape": { "type": "string", "enum": ["flat", "concave", "convex", "pressed"] },
+        "direction": { "type": "string", "enum": ["top-left", "top-right", "bottom-left", "bottom-right"] },
+        "name": { "type": "string", "description": "Name of the design." },
+        "savedAt": { "type": "string", "format": "date-time", "description": "ISO timestamp." },
+        "uid": { "type": "string", "description": "Owner's user ID." }
+      },
+      "required": ["color", "size", "radius", "distance", "blur", "intensity", "shape", "direction", "uid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/designs/{designId}": {
+      "schema": "Design",
+      "description": "User-saved designs."
+    }
+  }
+}
